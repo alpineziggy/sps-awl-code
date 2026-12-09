@@ -1,4 +1,5 @@
 # sps-awl-code
+sps code fir in liabn abfalterer siegfried und stricker max weil mir st no net gmocht hom
 
 Meine SPS-Übungen in WinSPS-S7 (AWL). Jede Übung liegt in einem eigenen Ordner.
 
