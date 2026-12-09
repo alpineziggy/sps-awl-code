@@ -1,0 +1,18 @@
+// Blinklicht: blinkt A 0.0 mit 0,5 s an / 0,5 s aus, solange M 10.0 gesetzt ist
+U  E 0.0        // Bedingung zum Einschalten
+S  M 10.0       // Blinklicht_1 setzen
+U  E 0.1        // Bedingung zum Ausschalten
+R  M 10.0       // Blinklicht_1 rücksetzen
+
+U  M 10.0       // nur wenn Blinklicht_1 gesetzt
+UN T 2          // und Pausen-Timer noch nicht abgelaufen
+L  S5T#500MS
+SE T 1          // T1 = Leucht-Zeit
+U  T 1
+L  S5T#500MS
+SE T 2          // T2 = Pausen-Zeit
+U  T 1
+=  A 0.0        // LED
+
+// Alternative mit Taktmerker (CPU: Taktmerker MB 0 aktiv):
+// U M 10.0 / U M 0.5 / = A 0.0
