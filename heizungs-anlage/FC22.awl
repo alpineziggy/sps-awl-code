@@ -1,0 +1,17 @@
+// FC22 – Analogwert in Temperatur umrechnen (0 – 100 °C)
+// Abgeschrieben aus WinSPS-S7 V6, Stand 09.12.2026
+//
+// Schnittstelle:
+//   IN   einwert : INT   // analoge Eingabe der Temperatur
+//   OUT  auswert : REAL  // Temperatur zwischen 0 - 100 Grad Celsius
+
+//---------------------------------------------------------------
+// Netzwerk 1
+//---------------------------------------------------------------
+      CALL  FC   105                // SCALE (Standardbibliothek)
+       IN     :=#einwert
+       HI_LIM :=1.000000e+02
+       LO_LIM :=0.000000e+00
+       BIPOLAR:=TRUE
+       RET_VAL:=AW50
+       OUT    :=#auswert

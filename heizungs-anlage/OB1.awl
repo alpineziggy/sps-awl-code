@@ -1,0 +1,54 @@
+// OB1 "Zyklisches Hauptprogramm" – Heizungsanlage
+// Abgeschrieben aus WinSPS-S7 V6 (CPU 315-2DP Simulator), Stand 09.12.2026
+
+//---------------------------------------------------------------
+// Netzwerk 1: einlesen mit FC 22
+//---------------------------------------------------------------
+      L     EW     4
+      T     "AnalogWert"            // MW4
+
+      CALL  FC    22
+       einwert:="AnalogWert"        // MW4  (INT)
+       auswert:="Temperatur"        // MD8  (REAL)
+
+//---------------------------------------------------------------
+// Netzwerk 2: Hysterese und Störlampe
+//---------------------------------------------------------------
+      U     "Anlage"                // A0.2
+      SPBNB s000
+
+      L     "Temperatur"            // MD8
+      L     4.000000e+01
+      <R
+      S     "Heizen"                // A0.0
+
+      L     "Temperatur"            // MD8
+      L     6.000000e+01
+      >R
+      R     "Heizen"                // A0.0
+
+
+      L     "Temperatur"            // MD8
+      L     8.000000e+01
+      >R
+      =     "Störlampe"             // A0.1
+s000: NOP   0
+
+//---------------------------------------------------------------
+// Netzwerk 3: Temperatur Ausgabe auf BCD
+//---------------------------------------------------------------
+      L     "Temperatur"            // MD8
+      RND
+      DTB
+      T     AW     4
+
+//---------------------------------------------------------------
+// Netzwerk 4: Ein/Aus Logik und Not-Aus
+//---------------------------------------------------------------
+      U     "Ein_Schalter"          // E0.0
+      U     "Not_aus"               // E0.1  Öffner
+      =     "Anlage"                // A0.2
+
+      ON    "Not_aus"               // E0.1  Öffner
+      ON    "Anlage"                // A0.2
+      R     "Heizen"                // A0.0
